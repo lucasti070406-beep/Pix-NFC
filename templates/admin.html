@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastro | Pix NFC{% endblock %}
+{% block conteudo %}
+<h1>Cadastro da placa</h1>
+<p>Edite os dados exibidos na página de pagamento.</p>
+{% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+{% if salvo %}<p class="sucesso" role="status">Dados salvos.</p>{% endif %}
+<form method="post" action="/admin">
+  <input type="hidden" name="token" value="{{ csrf }}">
+  <label for="nome">Nome da loja ou pessoa</label>
+  <input id="nome" name="nome" value="{{ dados.nome }}" required maxlength="100">
+  <label for="cidade">Cidade</label>
+  <input id="cidade" name="cidade" value="{{ dados.cidade }}" required maxlength="100">
+  <label for="tipo">Tipo de chave Pix</label>
+  <select id="tipo" name="tipo">
+    {% for tipo in ['CPF', 'CNPJ', 'Celular', 'E-mail', 'Chave aleatória'] %}
+    <option{% if dados.tipo == tipo %} selected{% endif %}>{{ tipo }}</option>
+    {% endfor %}
+  </select>
+  <label for="chave">Chave Pix</label>
+  <input id="chave" name="chave" value="{{ dados.chave }}" required maxlength="100">
+  <label for="whatsapp">WhatsApp (opcional)</label>
+  <input id="whatsapp" name="whatsapp" type="tel" value="{{ dados.whatsapp }}">
+  <label for="instagram">Instagram (opcional)</label>
+  <input id="instagram" name="instagram" value="{{ dados.instagram }}">
+  <label for="url_publica">Endereço público para NFC (opcional)</label>
+  <input id="url_publica" name="url_publica" type="url" placeholder="https://..." value="{{ dados.url_publica }}">
+  <button>Salvar cadastro</button>
+</form>
+{% if dados.chave %}<a class="botao secundario" href="/qr/pix.png" download="pix.png">Baixar QR Code Pix</a>{% endif %}
+{% if dados.url_publica %}<a class="botao secundario" href="/qr/acesso.png" download="acesso.png">Baixar QR Code de acesso</a>{% endif %}
+<p><a href="/">Abrir página pública</a></p>
+<form method="post" action="/sair"><input type="hidden" name="token" value="{{ csrf }}"><button class="secundario">Sair</button></form>
+{% endblock %}

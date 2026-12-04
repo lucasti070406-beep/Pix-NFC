@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pix NFC{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; background: #edf4f1; color: #18332b; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 500px; margin: 36px auto; padding: 28px; border: 1px solid #d9e5df; border-radius: 20px; background: white; }
+    h1 { margin: 6px 0 12px; line-height: 1.2; }
+    .marca { color: #087e67; font-weight: 700; font-size: 13px; letter-spacing: .09em; }
+    label { display: block; margin: 14px 0 5px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid #b9cdc3; border-radius: 8px; font: inherit; }
+    textarea { resize: vertical; }
+    button, .botao { display: block; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #087e67; color: white; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
+    .secundario { background: #e6f1ed; color: #185b4a; }
+    .qr { display: block; width: min(100%, 250px); margin: 20px auto; }
+    .erro { color: #a12525; } .sucesso { color: #087e67; }
+    a { color: #087e67; } small { color: #536b62; }
+  </style>
+</head>
+<body><main><div class="marca">PIX NFC</div>{% block conteudo %}{% endblock %}</main></body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ nome }} | Pix{% endblock %}
+{% block conteudo %}
+<h1>{{ nome }}</h1>
+{% if pix %}
+<p>Escaneie o QR Code pelo aplicativo do seu banco ou copie o código Pix.</p>
+<img class="qr" src="/qr/pix.png" alt="QR Code para pagamento Pix">
+<label for="pix">Pix copia e cola</label>
+<textarea id="pix" readonly rows="3">{{ pix }}</textarea>
+<button id="copiar" type="button">Copiar código Pix</button>
+<p><small id="aviso" role="status">Confira o destinatário no banco antes de pagar.</small></p>
+<script>
+  document.getElementById('copiar').addEventListener('click', async () => {
+    const campo = document.getElementById('pix');
+    const aviso = document.getElementById('aviso');
+    try {
+      await navigator.clipboard.writeText(campo.value);
+      aviso.textContent = 'Código copiado!';
+    } catch {
+      campo.select();
+      aviso.textContent = 'Selecione e copie o código manualmente.';
+    }
+  });
+</script>
+{% else %}<p>Os dados de pagamento ainda não foram cadastrados.</p>{% endif %}
+{% if telefone %}<a class="botao secundario" href="https://wa.me/{{ telefone }}">WhatsApp</a>{% endif %}
+{% if instagram %}<a class="botao secundario" href="https://www.instagram.com/{{ instagram }}/">Instagram</a>{% endif %}
+<p><small><a href="/admin">Área administrativa</a></small></p>
+{% endblock %}
